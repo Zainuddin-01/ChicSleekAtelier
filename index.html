@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chic Sleek Atelier — Luxury Handbags</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"><span class="toast-dot"></span><span id="toastMsg">Added to bag</span></div>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" style="position:relative;">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-image" id="modalImage">
+        <img src="ChatGPT 010.png" alt="Mauve 5-Pc Set">
+      </div>
+      <div class="modal-body">
+        <div class="modal-tag">Core Collection — 2025</div>
+        <div class="modal-name" id="modalName">Mauve 5-Pc Set</div>
+        <div class="modal-color" id="modalColor">Dusty Rose / Mauve · Premium 5-Piece Set</div>
+        <div class="modal-price" id="modalPricePkr">Rs. 8,499</div>
+        <div class="modal-price-usd" id="modalPriceUsd">≈ USD 30.54</div>
+        <div class="modal-desc" id="modalDesc">A complete 5-piece luxury collection featuring a structured tote, crossbody bag, envelope clutch, cosmetic pouch, and a matching card wallet. Crafted with gold-toned hardware and premium finishes.</div>
+        <button class="modal-cta" onclick="addToBagFromModal()">Add to Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-links">
+      <a href="#collection" class="mobile-menu-link" onclick="closeMobileMenu()">Shop</a>
+      <a href="#story" class="mobile-menu-link" onclick="closeMobileMenu()">Our Story</a>
+      <a href="#bespoke" class="mobile-menu-link" onclick="closeMobileMenu()">Bespoke Orders</a>
+      <a href="#footer" class="mobile-menu-link" onclick="closeMobileMenu()">Contact</a>
+    </div>
+  </div>
+
+  <!-- ─── NAVBAR ─── -->
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="#collection" class="nav-link">Shop</a>
+      <a href="#story" class="nav-link">Our Story</a>
+    </div>
+    <a href="#" class="nav-logo">Chic Sleek <span>Atelier</span></a>
+    <div class="nav-right">
+      <button class="nav-icon" title="Search" onclick="showToast('Search coming soon')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>
+        </svg>
+      </button>
+      <button class="nav-icon" title="Wishlist" onclick="showToast('Wishlist saved')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+        </svg>
+      </button>
+      <button class="nav-icon" title="Bag" onclick="showToast('Your bag is empty')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span class="bag-count" id="bagCount">0</span>
+      </button>
+      <button class="nav-mobile-toggle" id="mobileToggle" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" style="padding:0;">
+    <div class="hero-left">
+      <div class="hero-tag">New Collection · SS 2025</div>
+      <h1 class="hero-headline">Timeless<br>Structure.<br><em>Modern</em><br>Luxury.</h1>
+      <p class="hero-sub">Each piece is a study in restraint — where form meets function in the language of fine leather and gold.</p>
+      <div class="hero-ctas">
+        <a href="#collection" class="btn-primary">
+          Explore the Collection
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#story" class="btn-ghost">Our Story</a>
+      </div>
+      <div class="hero-scroll">
+        <div class="scroll-line"></div>
+        Scroll
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-image-placeholder">
+          <img
+              src="chicsleekatelier.png"
+              alt="Chic Sleek Atelier"
+              class="hero-image"
+          />
+      </div>
+  
+      <div class="hero-badge">
+          <div class="hero-badge-text">
+              Handcrafted<br>in Italy
+          </div>
+      </div>
+  </div>
+    <!-- <div class="hero-right">
+      <div class="hero-image-placeholder">
+        <div class="hero-img-inner">
+          <div class="hero-img-frame">
+            <svg class="hero-img-icon" width="64" height="64" viewBox="0 0 80 80" fill="none">
+              <rect x="10" y="24" width="60" height="46" rx="2" stroke="#111" stroke-width="1.5"/>
+              <path d="M28 24V18a12 12 0 0124 0v6" stroke="#111" stroke-width="1.5"/>
+              <circle cx="40" cy="48" r="4" stroke="#111" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="hero-img-label">Editorial photo · Spring 2025</div>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <div class="hero-badge-text">Handcrafted<br>in Italy</div>
+      </div>
+    </div> -->
+  </section>
+
+  <!-- ─── MARQUEE ─── -->
+  <div class="marquee-strip">
+    <div class="marquee-track" id="marqueeTrack">
+      <div class="marquee-item"><span class="marquee-dot"></span>Handcrafted Leather</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Free Shipping Over Rs. 5,000</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Bespoke Custom Orders</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Authentic Italian Hardware</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>30-Day Returns</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Limited Edition Pieces</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Handcrafted Leather</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Free Shipping Over Rs. 5,000</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Bespoke Custom Orders</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Authentic Italian Hardware</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>30-Day Returns</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Limited Edition Pieces</div>
+    </div>
+  </div>
+
+  <!-- ─── FEATURES ─── -->
+  <div class="features">
+    <div class="features-grid">
+      <div class="reveal">
+        <div class="feature-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </div>
+        <div class="feature-title">Free Delivery</div>
+        <div class="feature-desc">Complimentary shipping on all orders above Rs. 5,000 across Pakistan</div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="feature-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.2">
+            <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+        </div>
+        <div class="feature-title">30-Day Returns</div>
+        <div class="feature-desc">Effortless returns within 30 days. No questions asked, ever.</div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="feature-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.2">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <div class="feature-title">Crafted to Last</div>
+        <div class="feature-desc">Full-grain leather and solid brass hardware, built for decades of wear.</div>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <div class="feature-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.2">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+          </svg>
+        </div>
+        <div class="feature-title">Bespoke Orders</div>
+        <div class="feature-desc">Custom colour, size and monogramming available via direct order.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── COLLECTION ─── -->
+  <section class="collection" id="collection">
+    <div class="collection-header reveal">
+      <div class="collection-header-left">
+        <div class="section-eyebrow">Core Collection</div>
+        <h2 class="section-title">The Atelier Edit</h2>
+        <p class="section-sub">Three silhouettes. Infinite occasions. Each crafted from the finest premium selection, aged to perfection.</p>
+      </div>
+      <a href="#" class="view-all-link">View All Pieces</a>
+    </div>
+    
+    <div class="product-grid">
+  
+      <div class="product-card reveal" data-name="Mauve 5-Pc Set" data-color="Dusty Rose / Mauve · Premium 5-Piece Set" data-pkr="Rs. 8,499" data-usd="≈ USD 30.54" data-desc="A complete 5-piece luxury collection featuring a structured tote, crossbody bag, envelope clutch, cosmetic pouch, and a matching card wallet. Crafted with gold-toned hardware and premium finishes.">
+        <div class="product-image-wrap">
+          <span class="product-tag">Bestseller</span>
+          <div class="product-placeholder">
+            <img src="ChatGPT 010.png" alt="Mauve 5-Pc Set" class="product-img" />
+          </div>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+          </button>
+          <div class="quick-view-overlay">
+            <button class="quick-view-btn" onclick="openModal(this.closest('.product-card'))">Quick View</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-color-hint">Mauve 5-Pc Set</div>
+          <h3 class="product-name" style="font-size: inherit; font-weight: inherit; margin: 0;">Mauve 5-Pc Set</h3>
+          <div class="product-material">Premium 5-Piece Complete Set</div>
+          <div class="product-price-row">
+            <span class="price-pkr">Rs. 8,499</span>
+            <span class="price-usd">≈ USD 30.54</span>
+          </div>
+          <button class="add-to-bag" onclick="addToBag('Mauve 5-Pc Set')">Add to Bag</button>
+        </div>
+      </div>
+  
+      <div class="product-card reveal reveal-delay-1" data-name="Emerald Combo" data-color="Deep Forest Green · Premium 5-Piece Set" data-pkr="Rs. 8,999" data-usd="≈ USD 32.35" data-desc="A premium 5-piece emerald collection featuring a spacious tote with a signature gold bee charm, a matching crossbody bag, an elegant envelope clutch, a cosmetic pouch, and a compact card wallet.">
+        <div class="product-image-wrap">
+          <div class="product-placeholder">
+            <img src="Gemini 010.png" alt="Emerald Combo" class="product-img" />
+          </div>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+          </button>
+          <div class="quick-view-overlay">
+            <button class="quick-view-btn" onclick="openModal(this.closest('.product-card'))">Quick View</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-color-hint">Emerald Combo</div>
+          <h3 class="product-name" style="font-size: inherit; font-weight: inherit; margin: 0;">Emerald Combo</h3>
+          <div class="product-material">Deep Forest Green · Premium 5-Piece Set</div>
+          <div class="product-price-row">
+            <span class="price-pkr">Rs. 8,999</span>
+            <span class="price-usd">≈ USD 32.35</span>
+          </div>
+          <button class="add-to-bag" onclick="addToBag('Emerald Combo')">Add to Bag</button>
+        </div>
+      </div>
+  
+      <div class="product-card reveal reveal-delay-2" data-name="Sage Satchel" data-color="Soft Sage Green · Top-Handle Satchel" data-pkr="Rs. 3,299" data-usd="≈ USD 11.85" data-desc="An elegant, minimalist top-handle satchel bag in a beautiful pastel sage tone. Features structural clean lines, a secure closure, and fine designer detailing. Perfect for everyday outings.">
+        <div class="product-image-wrap">
+          <span class="product-tag" style="background:var(--gold); color:white;">New</span>
+          <div class="product-placeholder">
+            <img src="WhatsApp 010.jpeg" alt="Sage Satchel" class="product-img" />
+          </div>
+          <button class="wishlist-btn" onclick="toggleWishlist(this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+          </button>
+          <div class="quick-view-overlay">
+            <button class="quick-view-btn" onclick="openModal(this.closest('.product-card'))">Quick View</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-color-hint">Sage Satchel</div>
+          <h3 class="product-name" style="font-size: inherit; font-weight: inherit; margin: 0;">Sage Satchel</h3>
+          <div class="product-material">Soft Sage Green Top-Handle Design</div>
+          <div class="product-price-row">
+            <span class="price-pkr">Rs. 3,299</span>
+            <span class="price-usd">≈ USD 11.85</span>
+          </div>
+          <button class="add-to-bag" onclick="addToBag('Sage Satchel')">Add to Bag</button>
+        </div>
+      </div>
+  
+    </div>
+  </section>
+
+  <!-- ─── STORY ─── -->
+  <section class="story" id="story">
+    <div class="story-left">
+      <div class="section-eyebrow">Our Story</div>
+      <h2 class="section-title" style="color:white;">Craft is not<br><em style="font-style:italic; color:var(--gold);">a detail.</em><br>It is the whole.</h2>
+      <p class="story-body">Chic Sleek Atelier was founded on a singular belief: that a bag should be more than an accessory — it should be a declaration. Each piece begins as a sketch, becomes a pattern, and is shaped by hand into something that will outlast trends and seasons.<br><br>We source only the finest full-grain leathers, Italian hardware, and silk linings — because the women who carry our bags deserve nothing less.</p>
+      <div class="story-stat-row">
+        <div class="story-stat">
+          <div class="story-stat-num">7+</div>
+          <div class="story-stat-label">Years in craft</div>
+        </div>
+        <div class="story-stat">
+          <div class="story-stat-num">3K+</div>
+          <div class="story-stat-label">Pieces crafted</div>
+        </div>
+        <div class="story-stat">
+          <div class="story-stat-num">100%</div>
+          <div class="story-stat-label">Handmade</div>
+        </div>
+      </div>
+    </div>
+     <div class="story-right">
+      <div class="story-image-block">
+        <div class="story-img-content">
+          <img
+          src="ChatGPT Image May 30, 2026, 03_39_09 PM.png"
+          alt="Luxury Handbag Editorial"
+          class="story-image"
+        />
+          <div style="font-family:var(--serif-alt); font-style:italic; font-size:11px; color:rgba(255,255,255,0.3); margin-top:12px; letter-spacing:0.1em;">Editorial imagery</div>
+        </div>
+      </div>
+      <div class="story-accent-box">
+        <div class="story-accent-text">Since<br>2018</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── BESPOKE ─── -->
+  <section class="bespoke" id="bespoke">
+    <div class="bespoke-ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line"></div>
+    </div>
+    <div class="section-eyebrow" style="justify-content:center; margin-bottom:20px;">Bespoke Service</div>
+    <h2 class="section-title">Don't see your colour?<br>We craft <em style="font-style:italic; color:var(--gold);">exactly</em> what you envision.</h2>
+    <p class="bespoke-sub">We accept custom orders directly — your choice of leather, colour, hardware finish, size, and monogram. Every bespoke piece is made to order within 3–4 weeks.</p>
+    <div class="bespoke-btns">
+      <a href="https://wa.me/923702721036" target="_blank" class="btn-whatsapp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order via WhatsApp
+      </a>
+      <a href="https://www.instagram.com/chicsleekatelier/" target="_blank" class="btn-instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+        </svg>
+        DM on Instagram
+      </a>
+    </div>
+    <div class="bespoke-note">Prices start from Rs. 25,000 for bespoke pieces · <a href="https://wa.me/923000000000">Chat with us</a> for a quote</div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer id="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Chic Sleek <span>Atelier</span></div>
+        <div class="footer-brand-desc">Handcrafted luxury handbags for women who move with quiet authority. Timeless pieces. Lasting quality.</div>
+        <div class="footer-newsletter-label">Stay in the Edit</div>
+        <div class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="your@email.com" id="newsletterEmail">
+          <button class="newsletter-btn" onclick="subscribeNewsletter()">Join</button>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Customer Care</div>
+        <ul class="footer-links">
+          <li><a href="#">Shipping Information</a></li>
+          <li><a href="#">Returns & Exchanges</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Care Instructions</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">The Brand</div>
+        <ul class="footer-links">
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#bespoke">Bespoke Orders</a></li>
+          <li><a href="#">Stockists</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Connect</div>
+        <ul class="footer-links">
+          <li><a href="https://www.instagram.com/chicsleekatelier/" target="_blank">Instagram</a></li>
+          <li><a href="https://wa.me/923702721036" target="_blank">WhatsApp</a></li>
+          <li><a href="mailto:szainuddin119@gmail.com">Email Us</a></li>
+          <li><a href="https://www.pinterest.com/chicsleekatelier/">Pinterest</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Chic Sleek Atelier. All rights reserved. Crafted with intention.</div>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/chicsleekatelier/" target="_blank" title="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+          </svg>
+        </a>
+        <a href="https://wa.me/923702721036" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="mailto:szainuddin119@gmail.com" title="Email" aria-label="Send Email">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
